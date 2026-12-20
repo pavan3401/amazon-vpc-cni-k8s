@@ -302,6 +302,8 @@ spec:
               add:
               - NET_ADMIN
               - NET_RAW
+            seLinuxOptions:
+              type: spc_t
           volumeMounts:
           - mountPath: /host/opt/cni/bin
             name: cni-bin-dir

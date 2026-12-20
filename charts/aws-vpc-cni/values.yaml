@@ -156,6 +156,11 @@ securityContext:
     add:
     - "NET_ADMIN"
     - "NET_RAW"
+  # aws-node copies the CNI plugin into /host/opt/cni/bin. When the container runtime
+  # labels containers (containerd or CRI-O with SELinux enabled), the default
+  # container_t type can't write there. Bottlerocket aliases spc_t to control_t.
+  seLinuxOptions:
+    type: spc_t
 
 serviceAccount:
   # Specifies whether a service account should be created
